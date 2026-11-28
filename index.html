@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f4c5c">
+  <meta name="version" content="v5">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Carte touristique de la Corse : villes, paysages, plages et activités à découvrir.">
   <title>Découvrir la Corse – Carte touristique</title>
@@ -95,13 +96,13 @@
       max-height: 44rem;
       border-radius: 14px;
       border: 1px solid var(--bordure);
-      background: #dce8ee;
+      background: #cfe3ef;
       overflow: hidden;
     }
     .carte-erreur {
       margin: 0; padding: 1.25rem; color: #1f2933;
     }
-    .leaflet-container { font-family: inherit; }
+    .leaflet-container { font-family: inherit; background: #cfe3ef; }
     .leaflet-popup-content { font-size: 1rem; line-height: 1.45; margin: 12px 14px; }
     .leaflet-popup-content .popup p { margin: 0 0 .45rem; }
     .leaflet-popup-content .popup p:last-child { margin-bottom: 0; }
@@ -201,7 +202,7 @@
       <h1>Découvrir la Corse</h1>
       <p class="auteurs">Par Maxime et Paul</p>
       <p class="sous-titre">L'Île de Beauté en 16 lieux et activités à ne pas manquer</p>
-      <p class="aide">Touche un symbole sur la carte pour lire sa description, ou choisis un lieu dans la liste.</p>
+      <p class="aide">Touche un symbole sur la carte pour lire sa description, ou choisis un lieu dans la liste. Le bouton en haut à droite de la carte permet d'afficher un plan plus détaillé.</p>
     </div>
   </header>
 
@@ -211,7 +212,7 @@
       <div id="carte" role="region" aria-label="Carte interactive de la Corse">
         <noscript><p class="carte-erreur">La carte interactive a besoin de JavaScript. Utilise la liste ci-dessous.</p></noscript>
       </div>
-      <p id="carte-note" class="carte-note" role="status" hidden>Le fond de carte ne s'affiche pas ici (c'est fréquent dans un simple aperçu de fichier). Les symboles restent cliquables. Ouvre la page depuis son adresse web pour voir la carte complète.</p>
+      <p id="carte-note" class="carte-note" role="status" hidden>Le plan détaillé (routes, villages) n'a pas pu se charger ici. La carte simple reste affichée et tous les symboles sont cliquables.</p>
       <ul class="legende" aria-label="Légende de la carte">
         <li><span aria-hidden="true">🏛️</span> Ville et patrimoine</li>
         <li><span aria-hidden="true">⛰️</span> Nature et paysages</li>
@@ -339,7 +340,7 @@
           </p>
         </article>
       </li>
-      <li class="lieu lieu-mer" id="palombaggia" data-cat="mer" data-lat="41.54" data-lng="9.333" data-zoom="13">
+      <li class="lieu lieu-mer" id="palombaggia" data-cat="mer" data-lat="41.5561" data-lng="9.3218" data-zoom="13">
         <article>
           <p class="lieu-tag"><span aria-hidden="true">🏖️</span> Mer et plages</p>
           <h3>Plage de Palombaggia</h3>
@@ -347,7 +348,7 @@
           <p class="lieu-faire"><strong>À faire :</strong> Se baigner dans une eau turquoise et se reposer à l&#x27;ombre des pins.</p>
           <p class="lieu-actions">
             <button type="button" class="btn-carte" aria-label="Voir Plage de Palombaggia sur la carte">Voir sur la carte</button>
-            <a href="https://www.openstreetmap.org/?mlat=41.54&amp;mlon=9.333#map=13/41.54/9.333" target="_blank" rel="noopener noreferrer">Ouvrir dans OpenStreetMap<span class="vc"> (s'ouvre dans un nouvel onglet)</span></a>
+            <a href="https://www.openstreetmap.org/?mlat=41.5561&amp;mlon=9.3218#map=13/41.5561/9.3218" target="_blank" rel="noopener noreferrer">Ouvrir dans OpenStreetMap<span class="vc"> (s'ouvre dans un nouvel onglet)</span></a>
           </p>
         </article>
       </li>
@@ -428,8 +429,8 @@
   </main>
 
   <footer>
-    <p>Page réalisée par Maxime et Paul · novembre 2026</p>
-    <p>Carte : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="vc"> (s'ouvre dans un nouvel onglet)</span></a>. La position des lieux naturels est approximative.</p>
+    <p>Page réalisée par Maxime et Paul · novembre 2026 · <span class="version">version 5</span></p>
+    <p>Contour de la Corse et plans : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap<span class="vc"> (s'ouvre dans un nouvel onglet)</span></a>. La position des lieux naturels est approximative.</p>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -453,6 +454,8 @@
   var carteOk = (typeof L !== 'undefined');
   var carte = null, groupe = null, marqueurs = {};
   var LIMITES = [[41.3, 8.5], [43.05, 9.6]];
+  var ZOOM_SIMPLE = 10, ZOOM_PLAN = 17;
+  var CONTOUR = [[[8.5398893,42.237061],[8.5539072,42.2267651],[8.5607462,42.2324477],[8.5730662,42.2292443],[8.5669213,42.2194673],[8.5739014,42.217667],[8.5783287,42.2142817],[8.5685211,42.2132152],[8.5664212,42.2054178],[8.5821086,42.2060317],[8.5777529,42.1892881],[8.5868555,42.1810089],[8.5674056,42.1780717],[8.5612368,42.17147],[8.5882231,42.1714864],[8.5935831,42.1680734],[8.5582751,42.1458355],[8.5861342,42.1514138],[8.5940981,42.1432225],[8.5802069,42.1290177],[8.612398,42.1344428],[8.6240781,42.1225297],[8.6475027,42.1210425],[8.659667,42.100874],[8.6659292,42.1066076],[8.680457,42.1051882],[8.6894354,42.1150552],[8.6998161,42.1127142],[8.7104951,42.0960429],[8.7028369,42.0859802],[8.7144971,42.0824263],[8.7191765,42.0638228],[8.7384366,42.0650824],[8.7474038,42.0501697],[8.741467,42.040966],[8.7219046,42.0426639],[8.7267419,42.0347815],[8.7166846,42.0296152],[8.6906773,42.0288566],[8.6561749,42.0094129],[8.6582303,41.9925869],[8.6670084,41.9937027],[8.6699263,41.9876296],[8.6562893,41.9725774],[8.6419823,41.9676134],[8.6143876,41.9717258],[8.5922349,41.9644806],[8.5976638,41.9525789],[8.6069283,41.9518996],[8.6073517,41.941481],[8.6234874,41.9346612],[8.6227772,41.9260688],[8.6155091,41.9237958],[8.6090934,41.909992],[8.6156567,41.9029173],[8.6074441,41.8948209],[8.6420691,41.9100872],[8.6760035,41.9044028],[8.7194696,41.9082639],[8.7437006,41.9179475],[8.7404469,41.9308979],[8.7471495,41.9335435],[8.7553781,41.9325226],[8.7636617,41.9201735],[8.7704582,41.9276562],[8.78188,41.9237852],[8.803296,41.8953137],[8.8017163,41.8897205],[8.7783298,41.8828438],[8.7902216,41.8669592],[8.7883875,41.8505272],[8.7508949,41.8451933],[8.7840142,41.8323561],[8.7740796,41.8246923],[8.7715913,41.8111818],[8.7485473,41.8110205],[8.7382161,41.7970968],[8.712006,41.8017455],[8.7090743,41.7963769],[8.7329492,41.7803195],[8.7290874,41.7744159],[8.68461,41.747003],[8.6772026,41.7522553],[8.6612409,41.7499695],[8.6588244,41.7404535],[8.7046805,41.7395304],[8.7072032,41.7217346],[8.7752637,41.741549],[8.7847413,41.732156],[8.7711169,41.7116531],[8.7882766,41.7084618],[8.7827066,41.6990369],[8.8121377,41.7143645],[8.842088,41.6971654],[8.9161461,41.6871735],[8.9089398,41.6772162],[8.882025,41.6712475],[8.8718816,41.6466828],[8.8514121,41.6479934],[8.8204025,41.6296174],[8.8113456,41.6315315],[8.8047596,41.6420488],[8.8038414,41.6340715],[8.7942451,41.6327823],[8.7905258,41.6283847],[8.7948679,41.6234928],[8.7855936,41.6181993],[8.7912252,41.615412],[8.7849365,41.6011133],[8.7897717,41.5966944],[8.7743054,41.5926777],[8.8041652,41.5753956],[8.7894284,41.563112],[8.7824591,41.5668822],[8.7878553,41.5621838],[8.7889013,41.5576751],[8.7869153,41.5561333],[8.8166991,41.5555435],[8.8134572,41.548442],[8.8449596,41.5469703],[8.8433505,41.5424461],[8.8467702,41.5402661],[8.8532821,41.5469147],[8.855768,41.5342481],[8.8433609,41.5265369],[8.8422276,41.5186153],[8.8763266,41.5243949],[8.8906422,41.5160504],[8.8817463,41.5096741],[8.8841374,41.5047683],[8.9163029,41.5062791],[8.9205073,41.4891806],[8.9328619,41.4958427],[8.9391507,41.4888881],[8.9610544,41.4925261],[8.9649249,41.4828334],[8.9732844,41.485018],[8.9826735,41.4738199],[8.9954147,41.4855819],[9.0036038,41.474787],[9.017843,41.4781741],[9.0147368,41.4708055],[9.0247904,41.4614253],[9.0392845,41.4693015],[9.0390861,41.4571091],[9.0517305,41.4589907],[9.0786858,41.4782401],[9.0768899,41.4725259],[9.0673997,41.4655816],[9.0698392,41.4445377],[9.0826013,41.4414535],[9.0941416,41.4499076],[9.0983529,41.4425942],[9.1222879,41.441345],[9.1046298,41.4271085],[9.1072944,41.4183073],[9.0948906,41.4118661],[9.0909054,41.4017387],[9.096044,41.3918576],[9.1328947,41.3997919],[9.1267293,41.39418],[9.1344667,41.3948305],[9.1444116,41.3867146],[9.156538,41.3922235],[9.1648038,41.3896572],[9.1502595,41.3885253],[9.1483216,41.3866719],[9.1694355,41.3844526],[9.1803308,41.3657725],[9.1983316,41.3678516],[9.2003835,41.3645898],[9.2142038,41.3685301],[9.2202087,41.3664371],[9.2205603,41.3754454],[9.2656625,41.4249293],[9.2581155,41.4283942],[9.2200677,41.4051093],[9.2197132,41.4133914],[9.2096072,41.4133082],[9.2267526,41.4173873],[9.2231628,41.4417799],[9.243742,41.4467379],[9.2658367,41.4660458],[9.277112,41.4634605],[9.2670126,41.4707308],[9.2759726,41.4711174],[9.2877122,41.4839832],[9.2857692,41.4990441],[9.2768925,41.4954488],[9.2680952,41.5004292],[9.2845167,41.5174111],[9.2732794,41.5225424],[9.2730081,41.5300318],[9.2872364,41.5294973],[9.3103024,41.5500306],[9.343157,41.5591375],[9.34991,41.5657417],[9.3476995,41.575376],[9.3693211,41.5939521],[9.368292,41.5980402],[9.3404749,41.594157],[9.3339512,41.6032375],[9.318635,41.6050819],[9.2951657,41.5837409],[9.281347,41.5970932],[9.2871342,41.5984487],[9.2877062,41.6091406],[9.306253,41.6151723],[9.307791,41.6284833],[9.3252567,41.619021],[9.3162992,41.6171989],[9.32006,41.6150088],[9.3355151,41.6217901],[9.3546189,41.6167043],[9.3542445,41.6273522],[9.3460064,41.6310998],[9.3489388,41.6382117],[9.3592319,41.6410297],[9.3678421,41.6356185],[9.377262,41.648508],[9.3859772,41.6453609],[9.3811605,41.650869],[9.3886009,41.6568944],[9.3811809,41.6640723],[9.3880644,41.6704179],[9.3766007,41.6700252],[9.3724422,41.6791288],[9.3827547,41.688877],[9.4006447,41.6930539],[9.4065306,41.7132178],[9.4014172,41.7175324],[9.407979,41.766288],[9.3956413,41.7753626],[9.3999872,41.7894452],[9.3943298,41.7976428],[9.4060984,41.8176065],[9.4002368,41.8510551],[9.4050597,41.8576901],[9.3968998,41.8741754],[9.4135429,41.9149566],[9.4140115,41.9549942],[9.5491008,42.1040243],[9.5553627,42.1270125],[9.5590269,42.1967964],[9.552395,42.2317191],[9.5600125,42.2821331],[9.532257,42.3703357],[9.5434619,42.4288084],[9.5414919,42.4595787],[9.5299638,42.4913838],[9.5327565,42.5480773],[9.5149631,42.5848526],[9.4603352,42.6427505],[9.4464456,42.6746479],[9.4464634,42.6864219],[9.4481426,42.6900915],[9.4523521,42.6908565],[9.4521813,42.6914271],[9.4540204,42.6933109],[9.4542429,42.6942356],[9.4522169,42.6935933],[9.4499941,42.6961235],[9.4576538,42.7028445],[9.4560047,42.7203397],[9.4685867,42.7530328],[9.4655774,42.7579801],[9.4914309,42.7944903],[9.4929185,42.80629],[9.4799781,42.8376321],[9.4858087,42.8514087],[9.4825645,42.8643374],[9.4724362,42.8751016],[9.478193,42.8794845],[9.4691183,42.9051048],[9.4727257,42.9236645],[9.4514701,42.9624009],[9.4576577,42.9656632],[9.454065,42.9734834],[9.4635844,42.98658],[9.4437304,42.9933838],[9.4419641,43.0004595],[9.4220365,43.0116993],[9.4080639,43.0055341],[9.3574466,43.0071019],[9.3402513,42.9940089],[9.3457373,42.9862159],[9.3420939,42.9791357],[9.3509451,42.9729128],[9.3463425,42.9538228],[9.3594329,42.9450394],[9.3491462,42.929407],[9.3617101,42.9246081],[9.3220538,42.9001486],[9.3299501,42.8722272],[9.3404962,42.8659193],[9.3095155,42.8334838],[9.3426985,42.7974836],[9.3376103,42.7639653],[9.345337,42.736687],[9.3223266,42.7167721],[9.3230165,42.6970803],[9.2968839,42.6810348],[9.3023857,42.6781414],[9.2855083,42.675553],[9.2703094,42.7006885],[9.2536605,42.7050319],[9.2570476,42.7181391],[9.2325498,42.7204847],[9.2221274,42.7355143],[9.1988421,42.724499],[9.1673197,42.7367497],[9.1347073,42.7285109],[9.1236442,42.7316049],[9.1187801,42.7238697],[9.1057969,42.7246611],[9.0998596,42.7151186],[9.0860727,42.7153491],[9.0842845,42.7050608],[9.0705487,42.6923741],[9.0573384,42.6965929],[9.0598811,42.6822974],[9.0532789,42.6813583],[9.0599254,42.6610747],[9.0287353,42.6529675],[9.0154585,42.6412092],[9.0027461,42.6439704],[8.9546786,42.6336283],[8.9226644,42.6395044],[8.9056765,42.6273947],[8.8803014,42.629135],[8.8812659,42.6209024],[8.8672435,42.6081455],[8.8518485,42.6124516],[8.834205,42.601667],[8.82699,42.606292],[8.8058662,42.6040492],[8.801285,42.600882],[8.810558,42.598254],[8.811322,42.589762],[8.79813,42.583018],[8.805288,42.571046],[8.7836259,42.5569803],[8.7617537,42.5578703],[8.7561263,42.5638737],[8.7629014,42.5694241],[8.7548772,42.5716751],[8.7270891,42.5615556],[8.7271249,42.5840875],[8.7092212,42.5767643],[8.7130004,42.5740583],[8.7064049,42.5695152],[8.7185492,42.5707306],[8.7156131,42.5604446],[8.7230209,42.5567905],[8.7164681,42.5503497],[8.7229432,42.5453024],[8.7102032,42.5354987],[8.720383,42.5252099],[8.6997293,42.5271046],[8.683074,42.5149183],[8.6668069,42.5160705],[8.6651421,42.4927693],[8.6493951,42.4746108],[8.6751307,42.4765005],[8.6799103,42.4686371],[8.664418,42.4563817],[8.6688309,42.4451027],[8.6483642,42.4425727],[8.6643003,42.434561],[8.6568597,42.4170868],[8.6469263,42.4133014],[8.6226631,42.4221062],[8.6060776,42.4165784],[8.6088556,42.4116668],[8.6010896,42.4091331],[8.6121011,42.4034796],[8.6021528,42.3974861],[8.6090084,42.3868583],[8.5768044,42.3836027],[8.5730316,42.3813975],[8.5782102,42.3743851],[8.5692768,42.3698283],[8.5536892,42.3714375],[8.5477758,42.3796583],[8.5431591,42.3689214],[8.5580134,42.3606715],[8.5512359,42.3467375],[8.5594553,42.3453599],[8.5591838,42.3399006],[8.5548128,42.3381933],[8.5557508,42.335856],[8.5525548,42.3351365],[8.5532465,42.3332186],[8.5650646,42.3333755],[8.5911914,42.3532249],[8.6168175,42.3489656],[8.6179639,42.3406564],[8.6288418,42.3398763],[8.6282753,42.3322434],[8.5983566,42.3194892],[8.6046818,42.3058031],[8.6259022,42.3125946],[8.6392648,42.2994293],[8.6604416,42.3025191],[8.6749308,42.2938896],[8.6739825,42.2838251],[8.6870366,42.2821189],[8.6953331,42.2663963],[8.638862,42.2524965],[8.6167482,42.2554],[8.5585866,42.235547],[8.5398893,42.237061]],[[8.5855655,41.8756748],[8.59351,41.8740318],[8.5984166,41.8819578],[8.5957313,41.8819543],[8.5855655,41.8756748]],[[9.2487544,41.3395225],[9.2566445,41.3383043],[9.259908,41.3339065],[9.2591345,41.3475946],[9.2487544,41.3395225]],[[9.2503861,41.3682218],[9.2642592,41.3608532],[9.2746773,41.3689812],[9.259344,41.3743594],[9.2503861,41.3682218]],[[9.3581991,41.549285],[9.3629589,41.5494306],[9.3645364,41.5527591],[9.3614551,41.553582],[9.3581991,41.549285]],[[9.3736154,41.5653573],[9.3726148,41.5586055],[9.3750752,41.5593884],[9.3736154,41.5653573]],[[9.4064339,43.0277032],[9.406843,43.0230403],[9.4088915,43.0223726],[9.4064339,43.0277032]],[[8.9301123,42.6450566],[8.9366296,42.6424433],[8.9319931,42.6404671],[8.9398728,42.6412678],[8.9301123,42.6450566]]];
 
   function creerPopup(li) {
     var div = document.createElement('div');
@@ -474,53 +477,79 @@
   if (carteOk) {
     carte = L.map(zoneCarte, {
       minZoom: 7,
-      maxZoom: 17,
+      maxZoom: ZOOM_SIMPLE,
       zoomSnap: 0.25,
       maxBounds: [[40.6, 7.6], [43.9, 10.6]],
       maxBoundsViscosity: 0.8,
       scrollWheelZoom: false
     });
 
-    /* Fonds de carte : si le premier ne s'affiche pas (certains aperçus de
-       fichiers bloquent les images), on essaie automatiquement le suivant. */
+    /* Fonds de carte.
+       1) « Carte simple » : le contour de la Corse est dessine par la page elle-meme
+          (donnees OpenStreetMap integrees). Il s'affiche toujours, meme sans service
+          de cartes (apercu de fichier, reseau de l'ecole...).
+       2) Plans OpenStreetMap : plus detailles (routes, villages), en option via le
+          bouton en haut a droite de la carte, ou automatiquement quand on clique sur
+          « Voir sur la carte ». S'ils ne se chargent pas, on revient a la carte simple. */
     var OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">les contributeurs d’OpenStreetMap</a>';
-    var FOURNISSEURS = [
-      { url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-        opts: { subdomains: 'abcd', maxZoom: 19,
-                attribution: OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>' } },
-      { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-        opts: { maxZoom: 19, attribution: 'Fond de carte &copy; Esri' } },
-      { url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        opts: { maxZoom: 19, attribution: OSM } }
-    ];
     var noteCarte = document.getElementById('carte-note');
-    var fond = null;
 
-    function chargerFond(i) {
-      var f = FOURNISSEURS[i];
-      var opts = {};
-      for (var k in f.opts) { opts[k] = f.opts[k]; }
+    var formes = CONTOUR.map(function (anneau, i) {
+      return L.polygon(anneau.map(function (p) { return [p[1], p[0]]; }), {
+        color: '#8c7b57', weight: 1.2, lineJoin: 'round',
+        fillColor: '#efe6d0', fillOpacity: 1,
+        interactive: false,
+        attribution: i === 0 ? OSM : ''
+      });
+    });
+    var simple = L.layerGroup(formes);
+
+    function creerPlan(url, opts) {
       opts.referrerPolicy = 'strict-origin-when-cross-origin';
-      var couche = L.tileLayer(f.url, opts);
-      var chargees = 0, erreurs = 0, change = false;
-      couche.on('tileload', function () { chargees++; });
-      couche.on('tileerror', function () {
+      var plan = L.tileLayer(url, opts);
+      var chargees = 0, erreurs = 0;
+      plan.indisponible = false;
+      plan.on('tileload', function () { chargees++; });
+      plan.on('tileerror', function () {
         erreurs++;
-        if (change || chargees > 0 || erreurs < 3) { return; }
-        change = true;
+        if (chargees > 0 || erreurs < 3 || !carte.hasLayer(plan)) { return; }
+        plan.indisponible = true;
         setTimeout(function () {
-          carte.removeLayer(couche);
-          if (i + 1 < FOURNISSEURS.length) {
-            chargerFond(i + 1);
-          } else if (noteCarte) {
-            noteCarte.hidden = false;
-          }
+          basculer(simple);
+          if (noteCarte) { noteCarte.hidden = false; }
         }, 0);
       });
-      couche.addTo(carte);
-      fond = couche;
+      return plan;
     }
-    chargerFond(0);
+    var osm = creerPlan('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+      { maxZoom: 19, attribution: OSM });
+    var osmfr = creerPlan('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
+      { subdomains: 'abc', maxZoom: 20,
+        attribution: OSM + ' · <a href="https://www.openstreetmap.fr/">OpenStreetMap France</a>' });
+
+    function basculer(cible) {
+      [simple, osm, osmfr].forEach(function (c) {
+        if (c !== cible && carte.hasLayer(c)) { carte.removeLayer(c); }
+      });
+      if (!carte.hasLayer(cible)) { carte.addLayer(cible); }
+    }
+
+    var choix = {};
+    choix['Carte simple (toujours disponible)'] = simple;
+    choix['Plan détaillé OpenStreetMap'] = osm;
+    choix['Plan détaillé en français (OSM France)'] = osmfr;
+
+    simple.addTo(carte);
+    L.control.layers(choix, null, { position: 'topright', collapsed: true }).addTo(carte);
+    var bascule = zoneCarte.querySelector('.leaflet-control-layers-toggle');
+    if (bascule) {
+      bascule.title = 'Changer de fond de carte';
+      bascule.setAttribute('aria-label', 'Changer de fond de carte');
+    }
+    carte.on('baselayerchange', function (e) {
+      carte.setMaxZoom(e.layer === simple ? ZOOM_SIMPLE : ZOOM_PLAN);
+      if (e.layer !== simple && noteCarte) { noteCarte.hidden = true; }
+    });
 
     carte.fitBounds(LIMITES);
     groupe = L.layerGroup().addTo(carte);
@@ -546,6 +575,7 @@
       var bouton = li.querySelector('.btn-carte');
       bouton.addEventListener('click', function () {
         zoneCarte.scrollIntoView({ behavior: calmer ? 'auto' : 'smooth', block: 'center' });
+        if (carte.hasLayer(simple) && !osm.indisponible) { basculer(osm); }
         carte.setView(m.getLatLng(), parseInt(li.getAttribute('data-zoom'), 10) || 11, { animate: !calmer });
         m.openPopup();
         var el = m.getElement && m.getElement();
